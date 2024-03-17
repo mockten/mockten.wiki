@@ -2,7 +2,7 @@
 
 ## SEARCH
 ### ENDPOINT 
-**GET** `/q=<query>&token=<token>`
+**GET** `/q=<query>&p=<page>&token=<token>`
 
 ### RESPONSE
 ```
@@ -11,7 +11,9 @@
    item_name: <string>,
    favorite: <bool>,
    image_url: <string>,
-  }]
+  }],
+ page: <number>,
+ 
 }
 
 
