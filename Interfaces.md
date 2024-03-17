@@ -5,6 +5,8 @@
 **GET** `/q=<query>&p=<page>&token=<token>`
 
 ### RESPONSE
+<details>
+
 ```
 {items: 
   [{item_id: <string>,
@@ -12,9 +14,11 @@
    favorite: <bool>,
    image_url: <string>,
   }],
- page: <number>,
+ page: <number>
  
 }
+
+</detailes>
 
 
 ## 
