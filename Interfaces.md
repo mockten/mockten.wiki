@@ -9,13 +9,16 @@
 
 ```
 {items: 
-  [{item_id: <string>,
-   item_name: <string>,
-   favorite: <bool>,
-   image_url: <string>,
+  [{product_id: <string>,
+   product_name: <string>,
+   seller_name: <string>,
+   category: <number>,
+   price: <number>,
+   ranking: <number>,
+   stocks: <number>,
+   main_url: <string>,
   }],
  page: <number>
- 
 }
 
 </detailes>
