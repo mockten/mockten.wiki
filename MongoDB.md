@@ -1,0 +1,26 @@
+# DB Name: product_info
+## Collection: products
+
+```
+{"product_id": "string",
+ "product_name": "string",
+ "category": [int, int, ],
+ "rank": int,
+ "main_image": "string",
+ "image_path": ["string", "string", ... ],
+ "summary": "string",
+ "regist_day": timestamp,
+ "last_login": timestamp}
+}
+```
+## Collection: products_detail
+```
+{"product_id": "string",
+ "detail": "string",
+ "reputation": [{
+    "star": int,
+    "comment": "string"
+  }]
+}
+```
+
