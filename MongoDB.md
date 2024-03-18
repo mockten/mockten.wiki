@@ -4,6 +4,8 @@
 ```
 {"product_id": "string",
  "product_name": "string",
+ "seller_name": "string",
+ "stocks": int,
  "category": [int, int, ],
  "rank": int,
  "main_image": "string",
