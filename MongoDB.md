@@ -12,7 +12,7 @@
  "image_path": ["string", "string", ... ],
  "summary": "string",
  "regist_day": timestamp,
- "last_login": timestamp}
+ "last_update": timestamp}
 }
 ```
 ## Collection: products_detail
