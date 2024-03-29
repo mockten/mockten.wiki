@@ -3,9 +3,12 @@
 ## SEARCH
 ### ENDPOINT 
 **GET** `/q=<query>&p=<page>&token=<token>`
+- query: the text from user typed to search box.
+- page: page number that currently user open 
+- token: Auth token 
 
 ### RESPONSE
-<details>
+<details><summary> JSON </summary>
 
 ```
 {items: 
@@ -20,9 +23,8 @@
   }],
  page: <number>
 }
+```
 
-</detailes>
+</details>
 
-
-## 
 
