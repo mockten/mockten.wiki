@@ -2,7 +2,7 @@
 
 ## SEARCH
 ### ENDPOINT 
-**GET** `/q=<query>&p=<page>&token=<token>`
+**GET** `v1/search?q=<query>&p=<page>&token=<token>`
 - query: the text from user typed to search box.
 - page: page number that currently user open 
 - token: Auth token 
