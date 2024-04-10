@@ -1,13 +1,11 @@
-# Interfaces
-
-## SEARCH
-### ENDPOINT 
-**GET** `v1/search?q=<query>&p=<page>&token=<token>`
+# SEARCH ITEM
+## Request 
+_**GET**_ `v1/search?q=<query>&p=<page>&token=<token>`
 - query: the text from user typed to search box.
 - page: page number that currently user open 
 - token: Auth token 
 
-### RESPONSE
+## Response
 <details><summary> JSON </summary>
 
 ```
@@ -21,10 +19,156 @@
    stocks: <number>,
    main_url: <string>,
   }],
- page: <number>
+  page: <number>
 }
 ```
 
 </details>
 
+***
+
+# RANKING
+## Request 
+_**GET**_ `v1/rank?category=<string>&p=<page>&token=<token>`
+- category: a category that a merchandise has.
+- page: page number that currently user open 
+- token: Auth token 
+
+## Response
+<details><summary> JSON </summary>
+
+```
+{items: 
+  [{product_id: <string>,
+   product_name: <string>,
+   seller_name: <string>,
+   category: <number>,
+   price: <number>,
+   ranking: <number>,
+   stocks: <number>,
+   main_url: <string>,
+  }],
+  page: <number>
+}
+```
+
+</details>
+
+***
+
+# ADD Items
+## Request 
+_**POST**_ `v1/seller/add`
+<details><summary> JSON </summary>
+
+```
+{items: 
+  [{
+   product_name: <string>,
+   seller_name: <string>,
+   category: <number>,
+   price: <number>,
+   stocks: <number>,
+   main_url: <string>,
+   image_urls: [
+     <string>,
+     <string>
+  ]
+  }],
+  token: <string>
+}
+```
+
+</details>
+
+
+## Response
+<details><summary> JSON </summary>
+
+```
+{items: 
+  [{product_id: <string>,
+    product_name: <string>,
+    status: <number>,
+  }]
+}
+```
+
+</details>
+
+
+***
+
+# PURCHASE ITEM
+## Request 
+_**POST**_ `v1/pay/purchace`
+<details><summary> JSON </summary>
+
+```
+{items: 
+  [{product_id: <string>,
+   deal_stocks: <number>
+  }],
+  address: <string>,
+  card_name: <string>,
+  card_num: <string>,
+  exp_month: <string>,
+  exp_year: <string>,
+  cvc: <string>, 
+  user_id: <string>, // for bank API
+  password: <string>, // for bank API
+  payment_type: <number> // bank API or Stripe
+}
+```
+</details>
+
+
+## Response
+<details><summary> JSON </summary>
+
+```
+[{product_id: <string>,
+  product_name: <string>,
+  status: <number>
+}]
+```
+
+</details>
+
+***
+
+# 
+## Request 
+_**POST**_ `v1/pay/purchace`
+<details><summary> JSON </summary>
+
+```
+{items: 
+  [{product_id: <string>,
+   deal_stocks: <number>
+  }],
+  address: <string>,
+  card_name: <string>,
+  card_num: <string>,
+  exp_month: <string>,
+  exp_year: <string>,
+  cvc: <string>, 
+  user_id: <string>, // for bank API
+  password: <string>, // for bank API
+  payment_type: <number> // bank API or Stripe
+}
+```
+
+
+## Response
+<details><summary> JSON </summary>
+
+```
+[{product_id: <string>,
+  product_name: <string>,
+  status: <number>
+}]
+```
+
+</details>
 
