@@ -3,24 +3,25 @@
 
 ```
 {"product_id": "string",
- "product_name": "string",
- "seller_name": "string",
- "stocks": int,
- "category": [int, int, ],
- "rank": int,
- "main_image": "string",
- "image_path": ["string", "string", ... ],
- "summary": "string",
- "regist_day": timestamp,
- "last_update": timestamp}
+  "product_name": "string",
+  "seller_name": "string",
+  "stocks": int,
+  "category": [int, int, ],
+  "rank": int,
+  "main_image": "string",
+  "image_path": ["string", "string", ... ],
+  "summary": "string",
+  "price": int,
+  "regist_day": timestamp,
+  "last_update": timestamp}
 }
 ```
 ## Collection: products_detail
 ```
 {"product_id": "string",
- "detail": "string",
- "reputation": [{
-    "star": int,
+  "detail": "string",
+  "reputation": [{
+    "star": int, // maximum five.
     "comment": "string"
   }]
 }
