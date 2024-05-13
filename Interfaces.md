@@ -27,6 +27,30 @@ _**GET**_ `v1/search?q=<query>&p=<page>&token=<token>`
 
 ***
 
+# Get Item Detail
+## Request 
+_**GET**_ `v1/item/detail?id=<query>`
+- id: item id of item in mongodb. 
+
+## Response
+<details><summary> JSON </summary>
+
+``` 
+{product_id: <string>,
+ product_name: <string>,
+ seller_name: <string>,
+ category: <number>,
+ price: <number>,
+ ranking: <number>,
+ stocks: <number>,
+ main_url: <string>,
+}
+```
+
+</details>
+
+***
+
 # RANKING
 ## Request 
 _**GET**_ `v1/rank?category=<string>&p=<page>&token=<token>`
