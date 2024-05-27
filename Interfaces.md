@@ -188,10 +188,82 @@ _**POST**_ `v1/pay/purchace`
 <details><summary> JSON </summary>
 
 ```
+
 [{product_id: <string>,
   product_name: <string>,
   status: <number>
 }]
+```
+
+</details>
+
+---
+# Get My Cart List
+The data in MongoDB.
+### `GET`
+` v1/cart/list`
+
+<details><summary> Request Json </summary>
+
+```
+
+{
+user_id: <string>
+}
+```
+
+</details>
+
+
+### RETURN
+
+<details><summary> Response Json </summary>
+
+```
+
+{items: 
+  [{product_id: <string>,
+   product_name: <string>,
+   seller_name: <string>,
+   category: <number>,
+   price: <number>,
+   ranking: <number>,
+   stocks: <number>,
+   main_url: <string>,
+  }],
+  page: <number>
+}
+
+```
+
+</details>
+
+---
+# Get My Cart Amount
+The data in MongoDB.
+### `GET`
+` v1/cart/amount`
+
+<details><summary> Request Json </summary>
+
+```
+
+{
+user_id: <string>
+}
+```
+
+</details>
+
+
+### RETURN
+
+<details><summary> Response Json </summary>
+
+```
+
+{amount: <number>}
+
 ```
 
 </details>
