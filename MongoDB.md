@@ -26,4 +26,34 @@
   }]
 }
 ```
+## Collection: cart_list
+```
+{"user_id": "string",
+ "items": [{
+   "product_id": "string",
+   "product_name": "string",
+   "seller_name": "string",
+   "stocks": int,
+   "main_image": "string",
+   "summary": "string",
+   "price": int,
+  }]
+}
+
+```
+## Collection: favorite_list
+```
+{"user_id": "string",
+ "items": [{
+   "product_id": "string",
+   "product_name": "string",
+   "seller_name": "string",
+   "stocks": int,
+   "main_image": "string",
+   "summary": "string",
+   "price": int,
+  }]
+}
+
+```
 
