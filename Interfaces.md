@@ -6,7 +6,7 @@ _**GET**_ `v1/search?q=<query>&p=<page>&token=<token>`
 - token: Auth token 
 
 ## Response
-<details><summary> JSON </summary>
+<details><summary> Request JSON </summary>
 
 ```
 {items: 
@@ -44,6 +44,59 @@ _**GET**_ `v1/item/detail?id=<query>`
  ranking: <number>,
  stocks: <number>,
  main_url: <string>,
+}
+```
+
+</details>
+
+*** 
+
+# POST FAVORITE
+## Request 
+_**POST**_ `v1/item/fav`
+<details><summary> Request JSON </summary>
+
+``` 
+
+{user_id: <string>,
+ product_id: <string>
+}
+```
+
+</details>
+
+## Response
+<details><summary> Response JSON </summary>
+
+``` 
+{status: <string>,
+ message: <string>
+}
+```
+
+</details>
+
+***
+# ADD CART
+## Request 
+_**POST**_ `v1/item/cart/add`
+<details><summary> Request JSON </summary>
+
+``` 
+
+{user_id: <string>,
+ product_id: <string>
+}
+```
+
+</details>
+
+## Response
+<details><summary> Response JSON </summary>
+
+``` 
+{status: <string>,
+ message: <string>
 }
 ```
 
