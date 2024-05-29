@@ -1,11 +1,12 @@
-# SEARCH ITEM
-## Request 
+# SEARCH
+## Search Item
+### Request 
 _**GET**_ `v1/search?q=<query>&p=<page>&token=<token>`
 - query: the text from user typed to search box.
 - page: page number that currently user open 
 - token: Auth token 
 
-## Response
+### Response
 <details><summary> Request JSON </summary>
 
 ```
@@ -292,10 +293,9 @@ user_id: <string>
 </details>
 
 ---
-# Get My Cart Amount
+## Get My Cart Amount
 The data in MongoDB.
-### `GET`
-` v1/cart/amount`
+### _*GET*_  ` v1/cart/amount`
 
 <details><summary> Request Json </summary>
 
