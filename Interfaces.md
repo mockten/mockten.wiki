@@ -240,8 +240,9 @@ _**POST**_ `v1/pay/purchace`
 }
 ```
 
+</details>
 
-## Response
+### Response
 <details><summary> JSON </summary>
 
 ```
