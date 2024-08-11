@@ -1,4 +1,4 @@
-# SEARCH
+# User API
 ## Search Item
 ### Request 
 _**GET**_ `v1/search?q=<query>&p=<page>&token=<token>`
@@ -28,12 +28,12 @@ _**GET**_ `v1/search?q=<query>&p=<page>&token=<token>`
 
 ***
 
-# Get Item Detail
-## Request 
+## Get Item Detail
+### Request 
 _**GET**_ `v1/item/detail?id=<query>`
 - id: item id of item in mongodb. 
 
-## Response
+### Response
 <details><summary> JSON </summary>
 
 ``` 
@@ -52,8 +52,8 @@ _**GET**_ `v1/item/detail?id=<query>`
 
 *** 
 
-# POST FAVORITE
-## Request 
+## POST FAVORITE
+### Request 
 _**POST**_ `v1/item/fav`
 <details><summary> Request JSON </summary>
 
@@ -66,7 +66,7 @@ _**POST**_ `v1/item/fav`
 
 </details>
 
-## Response
+### Response
 <details><summary> Response JSON </summary>
 
 ``` 
@@ -78,8 +78,9 @@ _**POST**_ `v1/item/fav`
 </details>
 
 ***
-# ADD CART
-## Request 
+
+## ADD CART
+### Request 
 _**POST**_ `v1/item/cart/add`
 <details><summary> Request JSON </summary>
 
@@ -92,7 +93,7 @@ _**POST**_ `v1/item/cart/add`
 
 </details>
 
-## Response
+### Response
 <details><summary> Response JSON </summary>
 
 ``` 
@@ -105,14 +106,14 @@ _**POST**_ `v1/item/cart/add`
 
 ***
 
-# RANKING
-## Request 
+## Get Ranking of item by specific category
+### Request 
 _**GET**_ `v1/rank?category=<string>&p=<page>&token=<token>`
 - category: a category that a merchandise has.
 - page: page number that currently user open 
 - token: Auth token 
 
-## Response
+### Response
 <details><summary> JSON </summary>
 
 ```
@@ -134,8 +135,9 @@ _**GET**_ `v1/rank?category=<string>&p=<page>&token=<token>`
 
 ***
 
-# ADD Items
-## Request 
+# Seller API
+## ADD Items
+### Request 
 _**POST**_ `v1/seller/add`
 <details><summary> JSON </summary>
 
@@ -160,7 +162,7 @@ _**POST**_ `v1/seller/add`
 </details>
 
 
-## Response
+### Response
 <details><summary> JSON </summary>
 
 ```
@@ -177,8 +179,8 @@ _**POST**_ `v1/seller/add`
 
 ***
 
-# PURCHASE ITEM
-## Request 
+## PURCHASE ITEM
+### Request 
 _**POST**_ `v1/pay/purchace`
 <details><summary> JSON </summary>
 
@@ -201,7 +203,7 @@ _**POST**_ `v1/pay/purchace`
 </details>
 
 
-## Response
+### Response
 <details><summary> JSON </summary>
 
 ```
@@ -215,7 +217,6 @@ _**POST**_ `v1/pay/purchace`
 
 ***
 
-# 
 ## Request 
 _**POST**_ `v1/pay/purchace`
 <details><summary> JSON </summary>
