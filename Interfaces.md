@@ -182,6 +182,7 @@ _**POST**_ `v1/seller/add`
 ## PURCHASE ITEM
 ### Request 
 _**POST**_ `v1/pay/purchace`
+
 <details><summary> JSON </summary>
 
 ```
@@ -200,6 +201,7 @@ _**POST**_ `v1/pay/purchace`
   payment_type: <number> // bank API or Stripe
 }
 ```
+
 </details>
 
 
@@ -217,7 +219,7 @@ _**POST**_ `v1/pay/purchace`
 
 ***
 
-## Request 
+### Request 
 _**POST**_ `v1/pay/purchace`
 <details><summary> JSON </summary>
 
