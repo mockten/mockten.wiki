@@ -1,4 +1,6 @@
-# User API
+This is Backend API that frontend call.
+
+# Search
 ## Search Item
 ### Request 
 _**GET**_ `v1/search?q=<query>&p=<page>&token=<token>`
@@ -114,7 +116,7 @@ _**GET**_ `v1/rank?category=<string>&p=<page>&token=<token>`
 - token: Auth token 
 
 ### Response
-<details><summary> JSON </summary>
+<details><summary> Response JSON </summary>
 
 ```
 {items: 
