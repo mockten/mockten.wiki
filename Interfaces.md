@@ -1,14 +1,13 @@
 This is Backend API that frontend call.
 
-# Search
-## Search Item
-### Request 
+# Search Item
+## Request 
 _**GET**_ `v1/search?q=<query>&p=<page>&token=<token>`
 - query: the text from user typed to search box.
 - page: page number that currently user open 
 - token: Auth token 
 
-### Response
+## Response
 <details><summary> Request JSON </summary>
 
 ```
@@ -30,13 +29,15 @@ _**GET**_ `v1/search?q=<query>&p=<page>&token=<token>`
 
 ***
 
-## Get Item Detail
-### Request 
+# Get Item Detail
+Show Item Detail when user click item card.
+
+## Request 
 _**GET**_ `v1/item/detail?id=<query>`
 - id: item id of item in mongodb. 
 
-### Response
-<details><summary> JSON </summary>
+## Response
+<details><summary> Response JSON </summary>
 
 ``` 
 {product_id: <string>,
@@ -54,8 +55,8 @@ _**GET**_ `v1/item/detail?id=<query>`
 
 *** 
 
-## POST FAVORITE
-### Request 
+# POST FAVORITE
+## Request 
 _**POST**_ `v1/item/fav`
 <details><summary> Request JSON </summary>
 
@@ -68,7 +69,7 @@ _**POST**_ `v1/item/fav`
 
 </details>
 
-### Response
+## Response
 <details><summary> Response JSON </summary>
 
 ``` 
@@ -81,8 +82,8 @@ _**POST**_ `v1/item/fav`
 
 ***
 
-## ADD CART
-### Request 
+# ADD CART
+## Request 
 _**POST**_ `v1/item/cart/add`
 <details><summary> Request JSON </summary>
 
@@ -95,7 +96,7 @@ _**POST**_ `v1/item/cart/add`
 
 </details>
 
-### Response
+## Response
 <details><summary> Response JSON </summary>
 
 ``` 
@@ -108,14 +109,14 @@ _**POST**_ `v1/item/cart/add`
 
 ***
 
-## Get Ranking of item by specific category
-### Request 
+# Get Ranking of item by specific category
+## Request 
 _**GET**_ `v1/rank?category=<string>&p=<page>&token=<token>`
 - category: a category that a merchandise has.
 - page: page number that currently user open 
 - token: Auth token 
 
-### Response
+## Response
 <details><summary> Response JSON </summary>
 
 ```
@@ -138,10 +139,10 @@ _**GET**_ `v1/rank?category=<string>&p=<page>&token=<token>`
 ***
 
 # Seller API
-## ADD Items
-### Request 
+# ADD Items
+## Request 
 _**POST**_ `v1/seller/add`
-<details><summary> JSON </summary>
+<details><summary> Request JSON </summary>
 
 ```
 {items: 
@@ -165,7 +166,7 @@ _**POST**_ `v1/seller/add`
 
 
 ### Response
-<details><summary> JSON </summary>
+<details><summary> Response JSON </summary>
 
 ```
 {items: 
@@ -181,11 +182,11 @@ _**POST**_ `v1/seller/add`
 
 ***
 
-## PURCHASE ITEM
-### Request 
+# PURCHASE ITEM
+## Request 
 _**POST**_ `v1/pay/purchace`
 
-<details><summary> JSON </summary>
+<details><summary> Request JSON </summary>
 
 ```
 {items: 
@@ -207,8 +208,8 @@ _**POST**_ `v1/pay/purchace`
 </details>
 
 
-### Response
-<details><summary> JSON </summary>
+## Response
+<details><summary> Response JSON </summary>
 
 ```
 [{product_id: <string>,
@@ -221,47 +222,11 @@ _**POST**_ `v1/pay/purchace`
 
 ***
 
-### Request 
-_**POST**_ `v1/pay/purchace`
-<details><summary> JSON </summary>
-
-```
-{items: 
-  [{product_id: <string>,
-   deal_stocks: <number>
-  }],
-  address: <string>,
-  card_name: <string>,
-  card_num: <string>,
-  exp_month: <string>,
-  exp_year: <string>,
-  cvc: <string>, 
-  user_id: <string>, // for bank API
-  password: <string>, // for bank API
-  payment_type: <number> // bank API or Stripe
-}
-```
-
-</details>
-
-### Response
-<details><summary> JSON </summary>
-
-```
-
-[{product_id: <string>,
-  product_name: <string>,
-  status: <number>
-}]
-```
-
-</details>
-
 ---
 # Get My Cart List
 The data in MongoDB.
-### `GET`
-` v1/cart/list`
+## Reqeust
+_**GET**_  `v1/cart/list`
 
 <details><summary> Request Json </summary>
 
@@ -275,7 +240,7 @@ user_id: <string>
 </details>
 
 
-### RETURN
+### Response
 
 <details><summary> Response Json </summary>
 
@@ -299,9 +264,10 @@ user_id: <string>
 </details>
 
 ---
-## Get My Cart Amount
+# Get My Cart Amount
 The data in MongoDB.
-### _*GET*_  ` v1/cart/amount`
+## REQUEST
+_**GET**_  ` v1/cart/amount`
 
 <details><summary> Request Json </summary>
 
@@ -315,7 +281,7 @@ user_id: <string>
 </details>
 
 
-### RETURN
+## RESPONSE
 
 <details><summary> Response Json </summary>
 
