@@ -225,7 +225,7 @@ user_id: <string>
 ---
 # Get My Cart Amount
 The data in MongoDB.
-## REQUEST
+## Request
 _**GET**_  ` v1/cart/amount`
 
 <details><summary> Request Json </summary>
@@ -240,7 +240,7 @@ user_id: <string>
 </details>
 
 
-## RESPONSE
+## Response
 
 <details><summary> Response Json </summary>
 
