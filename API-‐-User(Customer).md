@@ -8,7 +8,7 @@ _**GET**_ `v1/search?q=<query>&p=<page>&token=<token>`
 - token: Auth token 
 
 ## Response
-<details><summary> Request JSON </summary>
+<details><summary> Response JSON </summary>
 
 ```
 {items: 
@@ -26,6 +26,8 @@ _**GET**_ `v1/search?q=<query>&p=<page>&token=<token>`
 ```
 
 </details>
+
+
 
 ***
 
