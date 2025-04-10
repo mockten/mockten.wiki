@@ -1,5 +1,5 @@
 
-![image](https://github.com/user-attachments/assets/587c3fe2-7fd3-48a1-b600-533e5547fa71)
+![image](https://github.com/user-attachments/assets/76298268-79d7-48b8-b6fd-f7c173669315)
 
 # MeiliSearch
 ## Product
