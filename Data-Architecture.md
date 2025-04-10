@@ -55,4 +55,4 @@
     }
 
 FYI: removed main_url and image_path as we can derive their path from product_id
-
+![image](https://github.com/user-attachments/assets/a82acf5b-6f0a-463b-8575-b551c4432cfc)
