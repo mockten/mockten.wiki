@@ -1,0 +1,57 @@
+# MeiliSearch
+## Product
+    {
+      "product_id": "string",
+      "product_name": "string",
+      "seller_name": "string",
+      "price": Int
+    }
+# MySQL
+## Product
+    {
+      "product_id": VARCHAR(255),
+      "product_name": VARCHAR(255),
+      "seller_id": VARCHAR(255),
+      "price": Int, 
+      "category": Int,
+      "summary": TEXT,
+      "regist_day": DATETIME,
+      "last_update": DATETIME
+    }
+## Seller Name
+    {
+      "seller_id": VARCHAR(255),
+      "seller_name": VARCHAR(255),
+    }
+## Stock
+    {
+      "product_id": "string",
+      "stocks": int,
+    }
+
+## Transaction
+    {
+      "transaction_id": "string",
+      "product_id": "string",
+      "status": "string",
+    }
+# Redis
+## Ranking
+    {
+      "ranking_month": "YYYY-DD",
+      "category": int,
+      "ranking": [
+        {
+          "product_id": "string",
+          "score": int
+        },
+        {
+          "product_id": "string",
+          "score": int
+        },
+        ...
+      ]
+    }
+
+FYI: removed main_url and image_path as we can derive their path from product_id
+
