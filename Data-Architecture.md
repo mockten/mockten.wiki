@@ -18,7 +18,7 @@
       "regist_day": DATETIME,
       "last_update": DATETIME
     }
-## Seller Name
+## Seller
     {
       "seller_id": VARCHAR(255),
       "seller_name": VARCHAR(255),
