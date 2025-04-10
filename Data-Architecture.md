@@ -25,15 +25,16 @@
     }
 ## Stock
     {
-      "product_id": "string",
+      "product_id": VARCHAR(255),
       "stocks": int,
     }
 
 ## Transaction
     {
-      "transaction_id": "string",
-      "product_id": "string",
-      "status": "string",
+      "transaction_id": VARCHAR(255),
+      "product_id": VARCHAR(255),
+      "user_id": VARCHAR(255),
+      "status": VARCHAR(255),
     }
 # Redis
 ## Ranking
