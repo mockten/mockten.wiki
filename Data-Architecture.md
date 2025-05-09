@@ -23,24 +23,31 @@
     }
 ## Seller
     {
-      "seller_id": VARCHAR(255),
+      "seller_id": VARCHAR(64),
       "seller_name": VARCHAR(255),
     }
 ## Stock
     {
-      "product_id": VARCHAR(255),
+      "product_id": VARCHAR(36),
       "stocks": int,
     }
 
 ## Transaction
     {
-      "transaction_id": VARCHAR(255),
-      "product_id": VARCHAR(255),
-      "user_id": VARCHAR(255),
+      "transaction_id": VARCHAR(36),
+      "product_id": VARCHAR(36),
+      "user_id": VARCHAR(64),
       "status": VARCHAR(255),
     }
+## Wishlist
+    {
+      "user_id": VARCHAR(36),
+      "product_ids": JSON NOT NULL,
+      "updated": DATETIME,
+    }
 # Redis
-## Ranking
+We make Redis persistent with AOF + PVC
+## Ranking ( Key name: ranking )
     {
       "ranking_month": "YYYY-DD",
       "category": int,
@@ -54,6 +61,18 @@
           "score": int
         },
         ...
+      ]
+    }
+
+## Shopping cert ( Key name: cart:{user_id} )
+    {
+      "updated_at": "2024-05-01T12:00:00Z",
+      "cart": [
+        {
+          "product_id": "abc123",
+          "quantity": 2,
+          "added_at": "2024-04-15T09:00:00Z"
+        }
       ]
     }
 
