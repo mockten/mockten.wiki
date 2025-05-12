@@ -64,7 +64,7 @@ We make Redis persistent with AOF + PVC
       ]
     }
 
-## Shopping cert ( Key name: cart:{user_id} )
+## Shopping cart ( Key name: cart:{user_id} )
     {
       "updated_at": "2024-05-01T12:00:00Z",
       "cart": [
