@@ -7,7 +7,8 @@
       "product_id": "string",
       "product_name": "string",
       "seller_name": "string",
-      "price": Int
+      "price": Int,
+      "category_name": "string"
     }
 # MySQL
 ## Product
