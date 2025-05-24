@@ -28,7 +28,7 @@
     }
 ## Category
     {
-      "category_id": VARCHAR(36),
+      "category_id": VARCHAR(3),
       "category_name": VARCHAR(255),
     }
 ## Stock
