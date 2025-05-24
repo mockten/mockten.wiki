@@ -16,7 +16,7 @@
       "product_name": VARCHAR(255),
       "seller_id": VARCHAR(64),
       "price": Int, 
-      "categoryId": VARCHAR(36),
+      "category_id": VARCHAR(36),
       "summary": TEXT,
       "regist_day": DATETIME,
       "last_update": DATETIME
