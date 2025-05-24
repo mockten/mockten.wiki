@@ -12,11 +12,11 @@
 # MySQL
 ## Product
     {
-      "product_id": VARCHAR(255),
+      "product_id": VARCHAR(36),
       "product_name": VARCHAR(255),
-      "seller_id": VARCHAR(255),
+      "seller_id": VARCHAR(64),
       "price": Int, 
-      "category": Int,
+      "categoryId": VARCHAR(36),
       "summary": TEXT,
       "regist_day": DATETIME,
       "last_update": DATETIME
@@ -25,6 +25,11 @@
     {
       "seller_id": VARCHAR(64),
       "seller_name": VARCHAR(255),
+    }
+## Category
+    {
+      "category_id": VARCHAR(36),
+      "category_name": VARCHAR(255),
     }
 ## Stock
     {
@@ -36,8 +41,8 @@
     {
       "transaction_id": VARCHAR(36),
       "product_id": VARCHAR(36),
-      "user_id": VARCHAR(64),
-      "status": VARCHAR(255),
+      "user_id": VARCHAR(255),
+      "status": VARCHAR(64),
     }
 ## Wishlist
     {
