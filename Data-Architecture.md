@@ -23,6 +23,8 @@
       "price": Int, 
       "category_id": VARCHAR(36),
       "summary": TEXT,
+      "product_condition": ENUM('new', 'used') ,
+      "geo_id": "VARCHAR(36)",
       "regist_day": DATETIME,
       "last_update": DATETIME
     }
