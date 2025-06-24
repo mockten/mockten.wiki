@@ -60,6 +60,24 @@ Seller is deleted as we can query same information from keycloak
       "product_ids": JSON NOT NULL,
       "updated": DATETIME,
     }
+## ShippingRate
+    {
+      "rate_id": VARCHAR(36),
+      "name": VARCHAR(36),
+      "rate": FLOAT,
+    }
+## Geo
+    {
+      "user_id": "VARCHAR(36)",
+      "postal_code": "VARCHAR(36)",
+      "prefecture": "VARCHAR(50)",
+      "city": "VARCHAR(100)",
+      "town": "VARCHAR(100)",
+      "building_name": "VARCHAR(100)",
+      "room_number": "VARCHAR(20)",
+      "latitude": "DECIMAL(10,7)",
+      "longitude": "DECIMAL(10,7)"
+    }
 # Redis
 We make Redis persistent with AOF + PVC
 ## Ranking ( Key name: ranking )
