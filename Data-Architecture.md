@@ -111,5 +111,15 @@ We make Redis persistent with AOF + PVC
       ]
     }
 
+## Browsing history ( Key name: history:{user_id} )
+    {
+      "updated_at": "2024-05-01T12:00:00Z",
+      "history": [
+        {
+          "abc123": { "last_viewed_at": "2025-06-24T22:50:00Z" }
+        }
+      ]
+    }
+
 FYI: removed main_url and image_path as we can derive their path from product_id
 ![image](https://github.com/user-attachments/assets/a82acf5b-6f0a-463b-8575-b551c4432cfc)
