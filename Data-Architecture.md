@@ -26,9 +26,11 @@
     {
       "seller_id": VARCHAR(64),
       "seller_name": VARCHAR(255),
+      "description":VARCHAR(255),
     }
 Seller is deleted as we can query same information from keycloak
-![image](https://github.com/user-attachments/assets/277b72da-f2f2-43ca-89c4-564fc5636ace)
+![CleanShot 2025-06-24 at 17 36 07@2x](https://github.com/user-attachments/assets/c56406d2-1a5b-411f-89ff-48e3be582b25)
+
 
 ## Category
     {
