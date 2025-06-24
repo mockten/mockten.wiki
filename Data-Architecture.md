@@ -1,5 +1,10 @@
-
+## [Overview Flow]
 ![image](https://github.com/user-attachments/assets/76298268-79d7-48b8-b6fd-f7c173669315)
+## [Authentication Flow]
+![CleanShot 2025-06-24 at 22 10 41@2x](https://github.com/user-attachments/assets/c7892766-cc02-4580-b41b-6f449b4dd748)
+
+## [Showing Product Detail flow]
+![CleanShot 2025-06-24 at 22 10 25@2x](https://github.com/user-attachments/assets/ca598681-9278-4d72-929f-43b469f23c4a)
 
 # MeiliSearch
 ## Product
