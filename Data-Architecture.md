@@ -1,6 +1,6 @@
 ## [Overview Flow]
 ![image](https://github.com/user-attachments/assets/76298268-79d7-48b8-b6fd-f7c173669315)
-## [Authentication Flow]
+## [Account Flow]
 ![CleanShot 2025-06-24 at 22 11 59@2x](https://github.com/user-attachments/assets/4fb4857a-e4a7-4291-9153-f86a6ec3a5ba)
 ## [Showing Product Detail flow]
 ![CleanShot 2025-06-24 at 22 10 25@2x](https://github.com/user-attachments/assets/ca598681-9278-4d72-929f-43b469f23c4a)
