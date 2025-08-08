@@ -72,6 +72,7 @@ Seller is deleted as we can query same information from keycloak
 ## Geo
     {
       "user_id": "VARCHAR(36)",
+      "country_code": "VARCHAR(2)",
       "postal_code": "VARCHAR(36)",
       "prefecture": "VARCHAR(50)",
       "city": "VARCHAR(100)",
