@@ -63,11 +63,33 @@ Seller is deleted as we can query same information from keycloak
       "product_ids": JSON NOT NULL,
       "updated": DATETIME,
     }
+
 ## ShippingRate
     {
-      "rate_id": VARCHAR(36),
-      "name": VARCHAR(36),
-      "rate": FLOAT,
+      "country_code": CHAR(2),
+      "shipping_type": ENUM('standard', 'express') NOT NULL,
+      "rate_per_10km": FLOAT,
+    }
+
+## DomesicAirCost
+    {
+      "origin": VARCHAR(100),
+      "destination": VARCHAR(100),
+      "cost_usd": DECIMAL(10,2),
+    }
+
+## AirCost
+    {
+      "origin_airport_code": VARCHAR(10),
+      "destination_airport_code": VARCHAR(10),
+      "cost_usd": DECIMAL(10,2),
+    }
+
+## SeaCost
+    {
+      "origin_country_code": VARCHAR(10),
+      "destination_country_code": VARCHAR(10),
+      "cost_usd": DECIMAL(10,2),
     }
 ## Geo
     {
