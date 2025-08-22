@@ -73,15 +73,15 @@ Seller is deleted as we can query same information from keycloak
 
 ## DomesicAirCost
     {
-      "origin": VARCHAR(100),
-      "destination": VARCHAR(100),
+      "origin": VARCHAR(10),
+      "destination": VARCHAR(10),
       "cost_usd": DECIMAL(10,2),
     }
 
 ## AirCost
     {
-      "origin_airport_code": VARCHAR(10),
-      "destination_airport_code": VARCHAR(10),
+      "origin": VARCHAR(10),
+      "origin": VARCHAR(10),
       "cost_usd": DECIMAL(10,2),
     }
 
