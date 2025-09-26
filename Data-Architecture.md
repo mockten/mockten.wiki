@@ -1,9 +1,15 @@
-## [Overview Flow]
-![image](https://github.com/user-attachments/assets/76298268-79d7-48b8-b6fd-f7c173669315)
 ## [Account Flow]
-![CleanShot 2025-06-24 at 22 11 59@2x](https://github.com/user-attachments/assets/4fb4857a-e4a7-4291-9153-f86a6ec3a5ba)
+![CleanShot 2025-06-24 at 22 11 59@2x](https://github.com/user-attachments/assets/a19f8cfc-30e1-47a5-905d-1eb02f9113c7)
+
+## [Overview Flow(Search Item ~ Checkout)]
+![image](https://github.com/user-attachments/assets/5f86d3fb-1c35-4e75-9ab9-881245a592f2)
+
 ## [Showing Product Detail flow]
 ![CleanShot 2025-06-30 at 21 22 03@2x](https://github.com/user-attachments/assets/b5b74c9c-463a-4f20-89af-a774f54e9abf)
+Checkout process may need similar data flow ( or pass data from products detail pages)
+
+## [Overview Flow(Pay&Ranking)]
+![CleanShot 2025-06-30 at 21 22 03@2x](https://github.com/user-attachments/assets/116365af-9ba2-4c36-b4bf-062f56df899a)
 
 
 # MeiliSearch
@@ -50,13 +56,69 @@ Seller is deleted as we can query same information from keycloak
       "stocks": int,
     }
 
+## Order
+    {
+      "order_id": VARCHAR(36),
+      "user_id": VARCHAR(255),
+      "currency": CHAR(3),
+      "subtotal_amount": DECIMAL(12,2),
+      "shipping_amount": DECIMAL(12,2),
+      "total_amount": DECIMAL(12,2),
+      "quantity": INT,
+      "status": ENUM('created','paid','picking','shipped','delivered','canceled','refunded'),
+      "transactions_json":JSON,  
+      "created_at":DATETIME,  
+      "updated_at":DATETIME,  
+    }
+
 ## Transaction
     {
       "transaction_id": VARCHAR(36),
       "product_id": VARCHAR(36),
       "user_id": VARCHAR(255),
-      "status": VARCHAR(64),
+      "status":  ENUM('quoted','booked','picked_up','in_transit','delayed','delivered','canceled','failed'),
+      leg_type       ENUM('road','air','sea'),
+      "created_at":DATETIME,  
+      "updated_at":DATETIME,  
     }
+
+## PaymentProfile
+    {
+      "user_id": VARCHAR(255),
+      "stripe_customer_id": VARCHAR(64),
+      "created_at":DATETIME,  
+      "updated_at":DATETIME,  
+    }
+
+## PaymentMethod
+    {
+      "payment_method_id": VARCHAR(36),
+      "user_id": VARCHAR(255),
+      "stripe_customer_id":VARCHAR(64),
+      "stripe_payment_method_id":VARCHAR(64),
+      "brand":VARCHAR(20),
+      "last4": CHAR(4),
+      "exp_month": TINYINT,
+      "exp_year": TINYINT,
+      "is_default": TINYINT(1),
+      "status": ENUM('active','inactive'),
+      "created_at":DATETIME,  
+      "updated_at":DATETIME,  
+    }
+
+## Payment
+    {
+      "payment_id": VARCHAR(36),
+      "order_id_list": JSON,
+      "payment_method_id": VARCHAR(36),
+      "amount":DECIMAL(12,2),
+      "currency": CHAR(3),
+      "status":ENUM('authorized','captured','failed','canceled','refunded') ,
+      "idempotency_key":VARCHAR(64),
+      "created_at":DATETIME,  
+      "updated_at":DATETIME,  
+    }
+
 ## Wishlist
     {
       "user_id": VARCHAR(36),
