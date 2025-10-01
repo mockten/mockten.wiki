@@ -1,5 +1,5 @@
 ## [Account Flow]
-![CleanShot 2025-06-24 at 22 11 59@2x](https://github.com/user-attachments/assets/a19f8cfc-30e1-47a5-905d-1eb02f9113c7)
+![CleanShot 2025-06-24 at 22 11 59@2x](https://github.com/user-attachments/assets/4f92690c-004f-49d6-8ddc-6fe58ee892f9)
 
 ## [Overview Flow(Search Item ~ Checkout)]
 ![image](https://github.com/user-attachments/assets/5f86d3fb-1c35-4e75-9ab9-881245a592f2)
