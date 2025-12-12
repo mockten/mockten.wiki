@@ -1,256 +1,362 @@
-This is Backend API that frontend call.
+# 1-1. Search Item
+GET /api/v1/products
+<details> 
 
-# Search Item
-## Request 
-_**GET**_ `v1/search?q=<query>&p=<page>&token=<token>`
-- query: the text from user typed to search box.
-- page: page number that currently user open 
-- token: Auth token 
-
-## Response
-<details><summary> Response JSON </summary>
-
-```
-{items: 
-  [{product_id: <string>,
-   product_name: <string>,
-   seller_name: <string>,
-   category: <number>,
-   price: <number>,
-   ranking: <number>,
-   stocks: <number>,
-   main_url: <string>,
-  }],
-  page: <number>
-}
-```
-
-</details>
-
-
-
-***
-
-# Get Item Detail
-Show Item Detail when user click item card.
-
-## Request 
-_**GET**_ `v1/item/detail?id=<query>`
-- id: item id of item in mongodb. 
-
-## Response
-<details><summary> Response JSON </summary>
-
-``` 
-{product_id: <string>,
- product_name: <string>,
- seller_name: <string>,
- category: <number>,
- price: <number>,
- ranking: <number>,
- stocks: <number>,
- main_url: <string>,
-}
-```
-
-</details>
-
-*** 
-
-# POST FAVORITE
-## Request 
-_**POST**_ `v1/item/fav`
-<details><summary> Request JSON </summary>
-
-``` 
-
-{user_id: <string>,
- product_id: <string>
-}
-```
-
-</details>
-
-## Response
-<details><summary> Response JSON </summary>
-
-``` 
-{status: <string>,
- message: <string>
-}
-```
-
-</details>
-
-***
-
-# ADD CART
-## Request 
-_**POST**_ `v1/item/cart/add`
-<details><summary> Request JSON </summary>
-
-``` 
-
-{user_id: <string>,
- product_id: <string>
-}
-```
-
-</details>
-
-## Response
-<details><summary> Response JSON </summary>
-
-``` 
-{status: <string>,
- message: <string>
-}
-```
-
-</details>
-
-***
-
-# Get Ranking of item by specific category
-## Request 
-_**GET**_ `v1/rank?category=<string>&p=<page>&token=<token>`
-- category: a category that a merchandise has.
-- page: page number that currently user open 
-- token: Auth token 
-
-## Response
-<details><summary> Response JSON </summary>
-
-```
-{items: 
-  [{product_id: <string>,
-   product_name: <string>,
-   seller_name: <string>,
-   category: <number>,
-   price: <number>,
-   ranking: <number>,
-   stocks: <number>,
-   main_url: <string>,
-  }],
-  page: <number>
-}
-```
-
-</details>
-
-***
-
-
-***
-
-# PURCHASE ITEM
-## Request 
-_**POST**_ `v1/pay/purchace`
-
-<details><summary> Request JSON </summary>
-
-```
-{items: 
-  [{product_id: <string>,
-   deal_stocks: <number>
-  }],
-  address: <string>,
-  card_name: <string>,
-  card_num: <string>,
-  exp_month: <string>,
-  exp_year: <string>,
-  cvc: <string>, 
-  user_id: <string>, // for bank API
-  password: <string>, // for bank API
-  payment_type: <number> // bank API or Stripe
-}
-```
-
-</details>
-
-
-## Response
-<details><summary> Response JSON </summary>
-
-```
-[{product_id: <string>,
-  product_name: <string>,
-  status: <number>
-}]
-```
-
-</details>
-
-***
-
----
-# Get My Cart List
-The data in MongoDB.
-## Reqeust
-_**GET**_  `v1/cart/list`
-
-<details><summary> Request Json </summary>
-
-```
-
-{
-user_id: <string>
-}
-```
-
-</details>
-
+### Query
+	•	q (optional): キーワード（MeiliSearchにそのまま投げる）
+	•	category (optional): カテゴリID (category.category_id)
+	•	minPrice / maxPrice (optional)
+	•	page (default: 1)
+	•	pageSize (default: 20)
 
 ### Response
-
-<details><summary> Response Json </summary>
-
 ```
-
-{items: 
-  [{product_id: <string>,
-   product_name: <string>,
-   seller_name: <string>,
-   category: <number>,
-   price: <number>,
-   ranking: <number>,
-   stocks: <number>,
-   main_url: <string>,
-  }],
-  page: <number>
-}
-
-```
-
-</details>
-
----
-# Get My Cart Amount
-The data in MongoDB.
-## Request
-_**GET**_  ` v1/cart/amount`
-
-<details><summary> Request Json </summary>
-
-```
-
 {
-user_id: <string>
+  "items": [
+    {
+      "productId": "p-123",
+      "productName": "Toy Car",
+      "sellerName": "Alice Shop",
+      "price": 1200,
+      "currency": "JPY",
+      "categoryId": "001",
+      "categoryName": "Toy",
+      "productCondition": "new",
+      "inStock": true,
+      "stocks": 5,
+      "thumbnailUrl": "https://cdn.example.com/p-123.jpg"
+    }
+  ],
+  "page": 1,
+  "pageSize": 20,
+  "total": 123
 }
 ```
 
-</details>
+</details> 
 
+# 1-2. Get Item Detail
+GET /api/v1/products/{productId}
+<details> 
 
-## Response
-
-<details><summary> Response Json </summary>
-
+### Response
+```
+{
+  "productId": "p-123",
+  "productName": "Toy Car",
+  "sellerName": "Alice Shop",
+  "price": 1200,
+  "currency": "JPY",
+  "categoryId": "001",
+  "categoryName": "Toy",
+  "productCondition": "new",
+  "inStock": true,
+  "stocks": 5,
+  "thumbnailUrl": "https://cdn.example.com/p-123.jpg",
+  "summary": "Small red toy car",
+  "geo": {
+    "geoId": "g-001",
+    "countryCode": "JP",
+    "postalCode": "1500001",
+    "prefecture": "Tokyo",
+    "city": "Shibuya",
+    "town": "Jingumae",
+    "buildingName": "Some Bldg",
+    "roomNumber": "101",
+    "latitude": 35.1234567,
+    "longitude": 139.1234567
+  },
+  "registDay": "2025-06-24T10:00:00Z",
+  "lastUpdate": "2025-06-25T12:34:56Z"
+}
 ```
 
-{amount: <number>}
+</details> 
 
+# 2-1. Get Cart
+GET /api/v1/me/cart
+<details> 
+
+### Response 200
+```
+{
+  "updatedAt": "2025-06-24T22:00:00Z",
+  "items": [
+    {
+      "productId": "p-123",
+      "quantity": 2,
+      "addedAt": "2025-06-24T21:30:00Z",
+      "product": {
+        "productId": "p-123",
+        "productName": "Toy Car",
+        "sellerName": "Alice Shop",
+        "price": 1200,
+        "currency": "JPY",
+        "categoryId": "001",
+        "categoryName": "Toy",
+        "productCondition": "new",
+        "inStock": true,
+        "stocks": 5,
+        "thumbnailUrl": "https://cdn.example.com/p-123.jpg"
+      }
+    }
+  ],
+  "subtotalAmount": 2400,
+  "shippingAmount": 800,
+  "totalAmount": 3200,
+  "currency": "JPY"
+}
+``` 
+
+</details> 
+
+# 2-2. Add Cart
+POST /api/v1/me/cart/items
+<details> 
+
+### Request
+```
+{
+  "productId": "p-123",
+  "quantity": 1
+}
 ```
 
-</details>
+### Response
+200
 
+</details> 
+
+
+# 2-3. Change Quantity
+PATCH /api/v1/me/cart/items/{productId}
+<details> 
+
+### Request
+```
+{
+  "quantity": 3
+}
+```
+
+### Response
+204
+
+</details> 
+
+# 2-4. Delete cart
+DELETE /api/v1/me/cart/items/{productId}
+<details> 
+
+### Request
+None
+
+### Response
+204
+
+</details> 
+
+
+# 3-1. Get my favorite
+GET /api/v1/me/wishlist
+<details> 
+
+### Request 
+none
+
+### Response
+```
+{
+  "items": [
+    {
+      "productId": "p-123",
+      "product": {
+        "productId": "p-123",
+        "productName": "Toy Car",
+        "sellerName": "Alice Shop",
+        "price": 1200,
+        "currency": "JPY",
+        "categoryId": "001",
+        "categoryName": "Toy",
+        "productCondition": "new",
+        "inStock": true,
+        "stocks": 5,
+        "thumbnailUrl": "https://cdn.example.com/p-123.jpg"
+      }
+    }
+  ]
+}
+```
+
+</details> 
+
+# 3-2. Add favorite
+POST /api/v1/me/wishlist
+<details> 
+
+### Request
+```
+{
+  "productId": "p-123"
+}
+```
+
+### Response
+```
+{
+  "productId": "p-123",
+  "favorited": true
+}
+```
+
+</details> 
+
+# 3-3. Delete fav
+DELETE /api/v1/me/wishlist/{productId}
+<details> 
+
+### Response
+204
+
+</details> 
+
+# 4-1. Create order
+POST /api/v1/me/orders
+<details> 
+
+### Request
+```
+{
+  "shippingAddress": {
+    "countryCode": "JP",
+    "postalCode": "1500001",
+    "prefecture": "Tokyo",
+    "city": "Shibuya",
+    "town": "Jingumae",
+    "buildingName": "Some Bldg",
+    "roomNumber": "101"
+  },
+  "paymentMethodId": "pm-123"
+}
+```
+
+### Response
+```
+{
+  "orderId": "ord-001",
+  "status": "created",
+  "subtotalAmount": 2400,
+  "shippingAmount": 800,
+  "totalAmount": 3200,
+  "currency": "JPY",
+  "quantity": 2,
+  "createdAt": "2025-06-24T22:10:00Z"
+}
+```
+
+</details> 
+
+# 4-2. Get order list
+GET /api/v1/me/orders → OrderSummary[]
+
+# 4-3. Get order detail
+GET /api/v1/me/orders/{orderId} → OrderDetail
+
+
+# 5-1. Get Ranking
+GET /api/v1/ranking
+<details> 
+
+### Request
+	•	month: "YYYY-MM" 例: 2025-06
+	•	category (optional): Redis.ranking.category
+
+### Response
+```
+{
+  "rankingMonth": "2025-06",
+  "category": 1,
+  "items": [
+    {
+      "rank": 1,
+      "score": 1234,
+      "product": {
+        "productId": "p-123",
+        "productName": "Toy Car",
+        "sellerName": "Alice Shop",
+        "price": 1200,
+        "currency": "JPY",
+        "categoryId": "001",
+        "categoryName": "Toy",
+        "productCondition": "new",
+        "inStock": true,
+        "stocks": 5,
+        "thumbnailUrl": "https://cdn.example.com/p-123.jpg"
+      }
+    }
+  ]
+}
+```
+
+</details> 
+
+# 5-2. View history
+GET /api/v1/me/history
+<details> 
+
+### Request
+none
+
+### Response
+```
+{
+  "updatedAt": "2025-06-24T22:50:00Z",
+  "items": [
+    {
+      "productId": "p-123",
+      "lastViewedAt": "2025-06-24T22:50:00Z",
+      "product": {
+        "productId": "p-123",
+        "productName": "Toy Car",
+        "sellerName": "Alice Shop",
+        "price": 1200,
+        "currency": "JPY",
+        "categoryId": "001",
+        "categoryName": "Toy",
+        "productCondition": "new",
+        "inStock": true,
+        "stocks": 5,
+        "thumbnailUrl": "https://cdn.example.com/p-123.jpg"
+      }
+    }
+  ]
+}
+```
+
+</details> 
+
+# 6-1. Shipping cost estimate
+POST /api/v1/shipping/estimate
+<details> 
+
+### Request
+```
+{
+  "productIds": ["p-123", "p-456"],
+  "destination": {
+    "countryCode": "JP",
+    "postalCode": "1500001"
+  },
+  "shippingType": "standard"
+}
+```
+
+### Response
+```
+{
+  "shippingAmount": 800,
+  "currency": "JPY"
+}
+```
+
+</details> 
