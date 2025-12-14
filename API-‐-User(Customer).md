@@ -1,5 +1,5 @@
 # 1-1. Search Item
-GET /api/v1/products
+GET /api/search
 <details> 
 
 ### Query
@@ -36,7 +36,7 @@ GET /api/v1/products
 </details> 
 
 # 1-2. Get Item Detail
-GET /api/v1/products/{productId}
+GET /api/item/detail/{productId}
 <details> 
 
 ### Response
@@ -73,7 +73,7 @@ GET /api/v1/products/{productId}
 
 </details> 
 
-# 2-1. Get Cart
+# 2-1. Get My Cart List
 GET /api/v1/me/cart
 <details> 
 
@@ -110,7 +110,7 @@ GET /api/v1/me/cart
 
 </details> 
 
-# 2-2. Add Cart
+# 2-2. Add to Cart
 POST /api/v1/me/cart/items
 <details> 
 
@@ -335,8 +335,8 @@ none
 
 </details> 
 
-# 6-1. Shipping cost estimate
-POST /api/v1/shipping/estimate
+# 6-1. Shipping fee calculate
+POST /api/shipping/
 <details> 
 
 ### Request
