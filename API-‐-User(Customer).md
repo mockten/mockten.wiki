@@ -74,7 +74,7 @@ GET /api/item/detail/{productId}
 </details> 
 
 # 2-1. Get My Cart List
-GET /api/v1/me/cart
+GET /api/v1/cart
 <details> 
 
 ### Response 200
@@ -111,7 +111,7 @@ GET /api/v1/me/cart
 </details> 
 
 # 2-2. Add to Cart
-POST /api/v1/me/cart/items
+POST /api/v1/cart/items
 <details> 
 
 ### Request
@@ -129,7 +129,7 @@ POST /api/v1/me/cart/items
 
 
 # 2-3. Change Quantity
-PATCH /api/v1/me/cart/items/{productId}
+PATCH /api/v1/cart/items/{productId}
 <details> 
 
 ### Request
@@ -145,7 +145,7 @@ PATCH /api/v1/me/cart/items/{productId}
 </details> 
 
 # 2-4. Delete cart
-DELETE /api/v1/me/cart/items/{productId}
+DELETE /api/v1/cart/items/{productId}
 <details> 
 
 ### Request
@@ -158,7 +158,7 @@ None
 
 
 # 3-1. Get my favorite
-GET /api/v1/me/wishlist
+GET /api/v1/wishlist
 <details> 
 
 ### Request 
@@ -191,7 +191,7 @@ none
 </details> 
 
 # 3-2. Add favorite
-POST /api/v1/me/wishlist
+POST /api/v1/wishlist
 <details> 
 
 ### Request
@@ -212,7 +212,7 @@ POST /api/v1/me/wishlist
 </details> 
 
 # 3-3. Delete fav
-DELETE /api/v1/me/wishlist/{productId}
+DELETE /api/v1/wishlist/{productId}
 <details> 
 
 ### Response
@@ -221,7 +221,7 @@ DELETE /api/v1/me/wishlist/{productId}
 </details> 
 
 # 4-1. Create order
-POST /api/v1/me/orders
+POST /api/v1/orders
 <details> 
 
 ### Request
@@ -257,10 +257,10 @@ POST /api/v1/me/orders
 </details> 
 
 # 4-2. Get order list
-GET /api/v1/me/orders → OrderSummary[]
+GET /api/v1/orders → OrderSummary[]
 
 # 4-3. Get order detail
-GET /api/v1/me/orders/{orderId} → OrderDetail
+GET /api/v1/orders/{orderId} → OrderDetail
 
 
 # 5-1. Get Ranking
@@ -301,7 +301,7 @@ GET /api/v1/ranking
 </details> 
 
 # 5-2. View history
-GET /api/v1/me/history
+GET /api/v1/history
 <details> 
 
 ### Request
