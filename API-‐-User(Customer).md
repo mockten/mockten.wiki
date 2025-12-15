@@ -35,7 +35,7 @@ GET /api/search
 
 </details> 
 
-# 1-2. Get Item Detail
+# 2-1. Get Item Detail
 GET /api/item/detail/{productId}
 <details> 
 
@@ -71,6 +71,44 @@ GET /api/item/detail/{productId}
 }
 ```
 
+</details> 
+
+# 2-2. Get Category
+
+# 2-3. Get review
+GET /api/v1/{product_id}/review
+<details> 
+
+### Response
+```
+{"productId": "",
+"avg_review": 4.8,
+[
+  {
+    "review": 4,
+    "comment": "This is so good!",
+    "registDay": "2025-06-24T10:00:00Z",
+    "lastUpdate": "2025-06-25T12:34:56Z"
+  }
+]
+```
+
+</details> 
+
+# 2-4. Write review
+POST /api/v1/{product_id}/review
+<details> 
+
+### Response
+```
+{
+  "productId": "p-123",
+  "review": 4,
+  "comment": "hogehoge"
+  "registDay": "2025-06-24T10:00:00Z",
+  "lastUpdate": "2025-06-25T12:34:56Z"
+}
+```
 </details> 
 
 # 2-1. Get My Cart List
@@ -334,6 +372,9 @@ none
 ```
 
 </details> 
+
+
+
 
 # 6-1. Shipping fee calculate
 POST /api/shipping/
