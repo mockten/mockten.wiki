@@ -3,7 +3,7 @@ GET /api/search
 <details> 
 
 ### Query
-	•	q (optional): キーワード（MeiliSearchにそのまま投げる）
+	•	q (optional): Keyword（for MeiliSearch）
 	•	category (optional): カテゴリID (category.category_id)
 	•	minPrice / maxPrice (optional)
 	•	page (default: 1)
@@ -306,7 +306,7 @@ GET /api/v1/ranking
 <details> 
 
 ### Request
-	•	month: "YYYY-MM" 例: 2025-06
+	•	month: "YYYY-MM" e.g: 2025-06
 	•	category (optional): Redis.ranking.category
 
 ### Response
