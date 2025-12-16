@@ -4,7 +4,7 @@ GET /api/search
 
 ### Query
 	•	q (optional): Keyword（for MeiliSearch）
-	•	category (optional): カテゴリID (category.category_id)
+	•	category (optional): Category ID (category.category_id)
 	•	minPrice / maxPrice (optional)
 	•	page (default: 1)
 	•	pageSize (default: 20)
