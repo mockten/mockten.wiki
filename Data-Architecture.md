@@ -20,6 +20,8 @@ Checkout process may need similar data flow ( or pass data from products detail 
       "seller_name": "string",
       "price": Int,
       "category_name": "string"
+      "avg_review":     FLOAT,
+      "review_count":   INT
     }
 # MySQL
 ## Product
@@ -34,6 +36,19 @@ Checkout process may need similar data flow ( or pass data from products detail 
       "geo_id": "VARCHAR(36)",
       "regist_day": DATETIME,
       "last_update": DATETIME
+    }
+## Review
+Review
+    {
+      "review_id":      VARCHAR(36) PRIMARY KEY,
+      "product_id":     VARCHAR(36) NOT NULL,
+      "user_id":        VARCHAR(255) NOT NULL,
+      "rating":         TINYINT NOT NULL CHECK (rating BETWEEN 1 AND 5),
+      "comment":        TEXT,
+      "status":         ENUM('active','deleted','hidden'),
+      "created_at":     DATETIME,
+      "updated_at":     DATETIME,
+      UNIQUE (product_id, user_id)
     }
 ## Seller
     {
