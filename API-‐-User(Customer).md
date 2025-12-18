@@ -82,7 +82,7 @@ GET /api/v1/{product_id}/review
 ### Response
 ```
 {"productId": "",
-"avg_rating": 4.8,
+"avg_review": 4.8,
 [
   {
     "rating": 4,
