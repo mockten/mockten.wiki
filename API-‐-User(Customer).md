@@ -3,11 +3,11 @@ GET /api/search
 <details> 
 
 ### Query
-	•	q (optional): Keyword（for MeiliSearch）
-	•	category (optional): Category ID (category.category_id)
-	•	minPrice / maxPrice (optional)
-	•	page (default: 1)
-	•	pageSize (default: 20)
+	•q (optional): Keyword（for MeiliSearch）
+	•category (optional): Category ID (category.category_id)
+	•minPrice / maxPrice (optional)
+	•page (default: 1)
+	•pageSize (default: 20)
 
 ### Response
 ```
