@@ -38,7 +38,6 @@ Checkout process may need similar data flow ( or pass data from products detail 
       "last_update": DATETIME
     }
 ## Review
-Review
     {
       "review_id":      VARCHAR(36) PRIMARY KEY,
       "product_id":     VARCHAR(36) NOT NULL,
