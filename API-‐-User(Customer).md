@@ -24,7 +24,7 @@ GET /api/search
       "productCondition": "new",
       "inStock": true,
       "stocks": 5,
-      "thumbnailUrl": "https://cdn.example.com/p-123.jpg"
+      "thumbnailUrl": "https://cdn.example.com/p-123.jpg" # No need Will remove
     }
   ],
   "page": 1,
@@ -52,7 +52,7 @@ GET /api/item/detail/{productId}
   "productCondition": "new",
   "inStock": true,
   "stocks": 5,
-  "thumbnailUrl": "https://cdn.example.com/p-123.jpg",
+  "thumbnailUrl": "https://cdn.example.com/p-123.jpg", # No need Will remove
   "summary": "Small red toy car",
   "geo": {
     "geoId": "g-001",
@@ -135,7 +135,7 @@ GET /api/v1/cart
         "productCondition": "new",
         "inStock": true,
         "stocks": 5,
-        "thumbnailUrl": "https://cdn.example.com/p-123.jpg"
+        "thumbnailUrl": "https://cdn.example.com/p-123.jpg" # No need Will remove
       }
     }
   ],
@@ -219,7 +219,7 @@ none
         "productCondition": "new",
         "inStock": true,
         "stocks": 5,
-        "thumbnailUrl": "https://cdn.example.com/p-123.jpg"
+        "thumbnailUrl": "https://cdn.example.com/p-123.jpg" # No need Will remove
       }
     }
   ]
@@ -329,8 +329,8 @@ GET /api/v1/ranking
         "productCondition": "new",
         "inStock": true,
         "stocks": 5,
-        "thumbnailUrl": "https://cdn.example.com/p-123.jpg"
-      }
+        "thumbnailUrl": "https://cdn.example.com/p-123.jpg" # No need Will remove
+      } 
     }
   ]
 }
@@ -364,7 +364,7 @@ none
         "productCondition": "new",
         "inStock": true,
         "stocks": 5,
-        "thumbnailUrl": "https://cdn.example.com/p-123.jpg"
+        "thumbnailUrl": "https://cdn.example.com/p-123.jpg" # No need Will remove
       }
     }
   ]
