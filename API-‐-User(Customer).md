@@ -18,7 +18,7 @@ GET /api/search
       "productName": "Toy Car",
       "sellerName": "Alice Shop",
       "price": 1200,
-      "currency": "JPY",
+      "currency": "JPY", # No need Will remove
       "categoryId": "001",
       "categoryName": "Toy",
       "productCondition": "new",
@@ -46,8 +46,8 @@ GET /api/item/detail/{productId}
   "productName": "Toy Car",
   "sellerName": "Alice Shop",
   "price": 1200,
-  "currency": "JPY",
-  "categoryId": "001",
+  "currency": "JPY", # No need Will remove
+  "categoryId": "001", # maybe no need. will you need to jump from item pages to category?
   "categoryName": "Toy",
   "productCondition": "new",
   "inStock": true,
@@ -129,7 +129,7 @@ GET /api/v1/cart
         "productName": "Toy Car",
         "sellerName": "Alice Shop",
         "price": 1200,
-        "currency": "JPY",
+        "currency": "JPY", # No need Will remove
         "categoryId": "001",
         "categoryName": "Toy",
         "productCondition": "new",
@@ -142,7 +142,7 @@ GET /api/v1/cart
   "subtotalAmount": 2400,
   "shippingAmount": 800,
   "totalAmount": 3200,
-  "currency": "JPY"
+  "currency": "JPY" # No need Will remove
 }
 ``` 
 
@@ -213,7 +213,7 @@ none
         "productName": "Toy Car",
         "sellerName": "Alice Shop",
         "price": 1200,
-        "currency": "JPY",
+        "currency": "JPY", # No need Will remove
         "categoryId": "001",
         "categoryName": "Toy",
         "productCondition": "new",
@@ -286,7 +286,7 @@ POST /api/v1/orders
   "subtotalAmount": 2400,
   "shippingAmount": 800,
   "totalAmount": 3200,
-  "currency": "JPY",
+  "currency": "JPY", # No need Will remove
   "quantity": 2,
   "createdAt": "2025-06-24T22:10:00Z"
 }
@@ -323,7 +323,7 @@ GET /api/v1/ranking
         "productName": "Toy Car",
         "sellerName": "Alice Shop",
         "price": 1200,
-        "currency": "JPY",
+        "currency": "JPY", # No need Will remove
         "categoryId": "001",
         "categoryName": "Toy",
         "productCondition": "new",
@@ -358,7 +358,7 @@ none
         "productName": "Toy Car",
         "sellerName": "Alice Shop",
         "price": 1200,
-        "currency": "JPY",
+        "currency": "JPY", # No need Will remove
         "categoryId": "001",
         "categoryName": "Toy",
         "productCondition": "new",
@@ -396,7 +396,7 @@ POST /api/shipping/
 ```
 {
   "shippingAmount": 800,
-  "currency": "JPY"
+  "currency": "JPY" # No need Will remove
 }
 ```
 
