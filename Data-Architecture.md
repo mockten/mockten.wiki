@@ -90,7 +90,7 @@ Seller is deleted as we can query same information from keycloak
     {
       "transaction_id": VARCHAR(36),
       "product_id": VARCHAR(36),
-      "user_id": VARCHAR(255),
+      "geo_id": VARCHAR(255),
       "status":  ENUM('quoted','booked','picked_up','in_transit','delayed','delivered','canceled','failed'),
       leg_type       ENUM('road','air','sea'),
       "created_at":DATETIME,  
@@ -170,7 +170,9 @@ Seller is deleted as we can query same information from keycloak
     }
 ## Geo
     {
+      "geo_id": "VARCHAR(36)",
       "user_id": "VARCHAR(36)",
+      "is_primary": "INT"
       "country_code": "VARCHAR(2)",
       "postal_code": "VARCHAR(36)",
       "prefecture": "VARCHAR(50)",
