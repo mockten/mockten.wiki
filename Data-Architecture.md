@@ -64,6 +64,7 @@ Seller is deleted as we can query same information from keycloak
     {
       "category_id": VARCHAR(3),
       "category_name": VARCHAR(255),
+      "category_image": VARCHAR(36)
     }
 ## Stock
     {
