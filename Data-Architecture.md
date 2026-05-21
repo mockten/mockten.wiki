@@ -94,6 +94,7 @@ Seller is deleted as we can query same information from keycloak
       "geo_id": VARCHAR(255),
       "status":  ENUM('quoted','booked','picked_up','in_transit','delayed','delivered','canceled','failed'),
       leg_type       ENUM('road','air','sea'),
+      "scheduled_start": DATETIME,
       "created_at":DATETIME,  
       "updated_at":DATETIME,  
     }
