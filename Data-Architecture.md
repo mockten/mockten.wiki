@@ -16,27 +16,33 @@ Checkout process may need similar data flow ( or pass data from products detail 
 # MeiliSearch
 ## Product
     {
-      "product_id": "string",
-      "product_name": "string",
-      "seller_name": "string",
-      "price": Int,
-      "category_name": "string"
-      "avg_review":     FLOAT,
-      "review_count":   INT
+      "product_id":        "string",
+      "product_name":      "string",
+      "seller_name":       "string",
+      "price":             "INT",
+      "category_name":     "string",
+      "avg_review":        "FLOAT",
+      "review_count":      "INT",
+      "sale_flag":         "INT",
+      "sale_id":           "string"     
     }
 # MySQL
 ## Product
     {
-      "product_id": VARCHAR(36),
-      "product_name": VARCHAR(255),
-      "seller_id": VARCHAR(64),
-      "price": Int, 
-      "category_id": VARCHAR(36),
-      "summary": TEXT,
-      "product_condition": ENUM('new', 'used') ,
-      "geo_id": "VARCHAR(36)",
-      "regist_day": DATETIME,
-      "last_update": DATETIME
+      "product_id":        "VARCHAR(36) PRIMARY KEY",
+      "product_name":      VARCHAR(255),
+      "seller_id":         VARCHAR(64),
+      "price":             INT,
+      "category_id":       VARCHAR(36),
+      "summary":           TEXT,
+      "product_condition": ENUM('new', 'used'),
+      "geo_id":            VARCHAR(36),
+      "avg_review":        DECIMAL(3,1) DEFAULT 0.0,
+      "review_count":      INT DEFAULT 0,
+      "regist_day":        DATETIME,
+      "last_update":       DATETIME,
+      "sale_flag":         TINYINT(1) DEFAULT 0,
+      "sale_id":           VARCHAR(36) NULL     
     }
 ## Review
     {
@@ -49,6 +55,14 @@ Checkout process may need similar data flow ( or pass data from products detail 
       "created_at":     DATETIME,
       "updated_at":     DATETIME,
       UNIQUE (product_id, user_id)
+    }
+## TimeSale
+    {
+      "id":            VARCHAR(36) PRIMARY KEY,
+      "name":          VARCHAR(255) NOT NULL,
+      "start_date":    DATETIME NOT NULL,
+      "end_date":      DATETIME NOT NULL,
+      "discount_rate": DECIMAL(3,2) NOT NULL   -- e.g. 0.10 = 10% off
     }
 ## Seller
     {
