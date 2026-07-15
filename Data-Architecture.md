@@ -1,204 +1,283 @@
-## [Account Flow]
+# Data Architecture
+
+## Overview
+
+- **MySQL (`mocktendb`)** is the source of truth for the storefront domain: catalog, inventory, sellers, orders, payments, shipping, geo, and the admin audit log.
+- **Meilisearch (`products` index)** is a search projection of the catalog, kept in step by the `sync` job (incremental) and `meilisearch/load_mysql.sh` (initial load). It is **not** authoritative.
+- **Redis** holds shopping carts and the real-time best-seller ranking sorted sets (not shown as tables).
+- **MinIO** stores product images and ML model artifacts (object storage, not tables).
+
+## Account Flow
 ![CleanShot 2025-06-24 at 22 11 59@2x](https://github.com/user-attachments/assets/4f92690c-004f-49d6-8ddc-6fe58ee892f9)
 
-## [Overview Flow(Search Item ~ Checkout)]
+## Overview Flow(Search Item ~ Checkout)
 ![image](https://github.com/user-attachments/assets/d761eeae-9c3d-40f7-9730-25d02f32b3b0)
 
-## [Showing Product Detail flow]
+## Showing Product Detail flow
 ![CleanShot 2025-06-30 at 21 22 03@2x](https://github.com/user-attachments/assets/425e07ab-7f07-46f6-8432-ede2ae5a23f3)
 Checkout process may need similar data flow ( or pass data from products detail pages)
 
 
-## [Overview Flow(Pay&Ranking)]
+## Overview Flow(Pay&Ranking)
 ![CleanShot 2025-06-30 at 21 22 03@2x](https://github.com/user-attachments/assets/116365af-9ba2-4c36-b4bf-062f56df899a)
 
 
-# MeiliSearch
-## Product
-    {
-      "product_id":        "string",
-      "product_name":      "string",
-      "seller_name":       "string",
-      "price":             "INT",
-      "category_name":     "string",
-      "avg_review":        "FLOAT",
-      "review_count":      "INT",
-      "sale_flag":         "INT",
-      "sale_id":           "string"     
-    }
-# MySQL
-## Product
-    {
-      "product_id":        "VARCHAR(36) PRIMARY KEY",
-      "product_name":      VARCHAR(255),
-      "seller_id":         VARCHAR(64),
-      "price":             INT,
-      "category_id":       VARCHAR(36),
-      "summary":           TEXT,
-      "product_condition": ENUM('new', 'used'),
-      "geo_id":            VARCHAR(36),
-      "avg_review":        DECIMAL(3,1) DEFAULT 0.0,
-      "review_count":      INT DEFAULT 0,
-      "regist_day":        DATETIME,
-      "last_update":       DATETIME,
-      "sale_flag":         TINYINT(1) DEFAULT 0,
-      "sale_id":           VARCHAR(36) NULL     
-    }
-## Review
-    {
-      "review_id":      VARCHAR(36) PRIMARY KEY,
-      "product_id":     VARCHAR(36) NOT NULL,
-      "user_id":        VARCHAR(255) NOT NULL,
-      "rating":         TINYINT NOT NULL CHECK (rating BETWEEN 1 AND 5),
-      "comment":        TEXT,
-      "status":         ENUM('active','deleted','hidden'),
-      "created_at":     DATETIME,
-      "updated_at":     DATETIME,
-      UNIQUE (product_id, user_id)
-    }
-## TimeSale
-    {
-      "id":            VARCHAR(36) PRIMARY KEY,
-      "name":          VARCHAR(255) NOT NULL,
-      "start_date":    DATETIME NOT NULL,
-      "end_date":      DATETIME NOT NULL,
-      "discount_rate": DECIMAL(3,2) NOT NULL   -- e.g. 0.10 = 10% off
-    }
-## Seller
-    {
-      "seller_id": VARCHAR(64),
-      "seller_name": VARCHAR(255),
-      "description":VARCHAR(255),
-    }
-Seller is deleted as we can query same information from keycloak
-![CleanShot 2025-06-24 at 17 36 07@2x](https://github.com/user-attachments/assets/c56406d2-1a5b-411f-89ff-48e3be582b25)
+# Meilisearch — `products` index
+
+A denormalized projection of `Product` joined with `Seller`, `Category` and `Stock`, refreshed by the `sync` job. Configured attributes (live):
+
+| Role | Attributes |
+|------|------------|
+| **Searchable** | `product_name`, `seller_name`, `category_name` |
+| **Filterable** | `seller_name`, `category_name`, `condition`, `stocks`, `price`, `avg_review`, `review_count`, `sale_flag`, `sale_id` |
+| **Sortable** | (none configured) |
+
+Deactivated products are removed from the index by `sync` so they stop appearing in storefront search while remaining in MySQL.
+
+# MySQL application tables
+
+### `Category`
+
+| Column | Type | Null | Key |
+|--------|------|------|-----|
+| `category_id` | varchar(3) | no | PK |
+| `category_name` | varchar(255) | yes |  |
+| `category_image` | varchar(255) | yes |  |
+| `last_update` | datetime | yes |  |
+
+### `Product`
+
+| Column | Type | Null | Key |
+|--------|------|------|-----|
+| `product_id` | varchar(36) | no | PK |
+| `product_name` | varchar(255) | yes |  |
+| `seller_id` | varchar(64) | yes |  |
+| `price` | int | yes |  |
+| `category_id` | varchar(3) | yes | FK/idx |
+| `summary` | text | yes |  |
+| `product_condition` | enum('new','used') | no |  |
+| `geo_id` | varchar(64) | yes | FK/idx |
+| `avg_review` | decimal(3,1) | no |  |
+| `review_count` | int | no |  |
+| `regist_day` | datetime | yes |  |
+| `last_update` | datetime | yes | FK/idx |
+| `sale_flag` | tinyint(1) | no |  |
+| `sale_id` | varchar(36) | yes |  |
+| `is_active` | tinyint(1) | no |  |
+
+### `Stock`
+
+| Column | Type | Null | Key |
+|--------|------|------|-----|
+| `product_id` | varchar(36) | no | PK |
+| `stocks` | int | yes |  |
+| `last_update` | datetime | yes | FK/idx |
+
+### `Seller`
+
+| Column | Type | Null | Key |
+|--------|------|------|-----|
+| `seller_id` | varchar(64) | no | PK |
+| `seller_name` | varchar(255) | yes |  |
+| `description` | text | yes |  |
+| `last_update` | datetime | yes |  |
+
+### `TimeSale`
+
+| Column | Type | Null | Key |
+|--------|------|------|-----|
+| `id` | varchar(36) | no | PK |
+| `name` | varchar(255) | no |  |
+| `start_date` | datetime | no |  |
+| `end_date` | datetime | no |  |
+| `discount_rate` | decimal(3,2) | no |  |
+
+### `Review`
+
+| Column | Type | Null | Key |
+|--------|------|------|-----|
+| `review_id` | varchar(36) | no | PK |
+| `product_id` | varchar(36) | no | FK/idx |
+| `user_id` | varchar(255) | no |  |
+| `rating` | tinyint | no |  |
+| `comment` | text | yes |  |
+| `status` | enum('active','deleted','hidden') | no |  |
+| `created_at` | datetime | yes |  |
+| `updated_at` | datetime | yes |  |
+
+### `Wishlist`
+
+| Column | Type | Null | Key |
+|--------|------|------|-----|
+| `user_id` | varchar(36) | no | PK |
+| `product_ids` | json | no |  |
+| `updated` | datetime | yes |  |
+
+### `BrowsingHistory`
+
+| Column | Type | Null | Key |
+|--------|------|------|-----|
+| `id` | bigint | no | PK |
+| `user_id` | varchar(255) | no | FK/idx |
+| `product_id` | varchar(36) | no | FK/idx |
+| `viewed_at` | datetime | yes |  |
+
+### `Geo`
+
+| Column | Type | Null | Key |
+|--------|------|------|-----|
+| `geo_id` | varchar(36) | no | PK |
+| `user_id` | varchar(255) | no | FK/idx |
+| `country_code` | varchar(2) | yes |  |
+| `postal_code` | varchar(36) | yes |  |
+| `prefecture` | varchar(50) | yes |  |
+| `city` | varchar(100) | yes |  |
+| `town` | varchar(100) | yes |  |
+| `building_name` | varchar(100) | yes |  |
+| `room_number` | varchar(20) | yes |  |
+| `latitude` | decimal(10,7) | yes |  |
+| `longitude` | decimal(10,7) | yes |  |
+| `is_primary` | tinyint(1) | no |  |
+
+### `ShippingRate`
+
+| Column | Type | Null | Key |
+|--------|------|------|-----|
+| `country_code` | char(2) | no | PK |
+| `shipping_type` | enum('standard','express') | no | PK |
+| `rate_per_10km` | float | no |  |
+
+### `AirCost`
+
+| Column | Type | Null | Key |
+|--------|------|------|-----|
+| `origin` | varchar(10) | no | PK |
+| `destination` | varchar(10) | no | PK |
+| `cost_usd` | decimal(10,2) | yes |  |
+
+### `DomesticAirCost`
+
+| Column | Type | Null | Key |
+|--------|------|------|-----|
+| `origin` | varchar(10) | no | PK |
+| `destination` | varchar(10) | no | PK |
+| `cost_usd` | decimal(10,2) | yes |  |
+
+### `SeaCost`
+
+| Column | Type | Null | Key |
+|--------|------|------|-----|
+| `origin_country_code` | varchar(10) | no | PK |
+| `destination_country_code` | varchar(10) | no | PK |
+| `cost_usd` | decimal(10,2) | yes |  |
+
+### `Order`
+
+| Column | Type | Null | Key |
+|--------|------|------|-----|
+| `order_id` | varchar(36) | no | PK |
+| `user_id` | varchar(255) | no |  |
+| `currency` | char(3) | no |  |
+| `subtotal_amount` | decimal(12,2) | no |  |
+| `shipping_amount` | decimal(12,2) | no |  |
+| `total_amount` | decimal(12,2) | no |  |
+| `quantity` | int | yes |  |
+| `status` | enum('created','paid','picking','shipped','delivered','canceled','refunded') | no | FK/idx |
+| `transactions_json` | json | no |  |
+| `created_at` | datetime | yes |  |
+| `updated_at` | datetime | yes |  |
+
+### `Transaction`
+
+| Column | Type | Null | Key |
+|--------|------|------|-----|
+| `transaction_id` | varchar(36) | no | PK |
+| `product_id` | varchar(36) | no | FK/idx |
+| `geo_id` | varchar(36) | no | FK/idx |
+| `status` | enum('quoted','booked','picked_up','in_transit','delayed','delivered','canceled','failed') | no |  |
+| `leg_type` | enum('road','air','sea') | no | FK/idx |
+| `scheduled_start` | datetime | yes |  |
+| `quantity` | int | no |  |
+| `created_at` | datetime | yes | FK/idx |
+| `updated_at` | datetime | yes |  |
+
+### `Payment`
+
+| Column | Type | Null | Key |
+|--------|------|------|-----|
+| `payment_id` | varchar(36) | no | PK |
+| `order_id_list` | json | no |  |
+| `payment_method_id` | varchar(36) | yes |  |
+| `amount` | decimal(12,2) | no |  |
+| `currency` | char(3) | no |  |
+| `status` | enum('authorized','captured','failed','canceled','refunded') | no |  |
+| `idempotency_key` | varchar(64) | yes | unique |
+| `stripe_payment_intent_id` | varchar(64) | yes |  |
+| `created_at` | datetime | yes |  |
+| `updated_at` | datetime | yes |  |
+
+### `PaymentMethod`
+
+| Column | Type | Null | Key |
+|--------|------|------|-----|
+| `payment_method_id` | varchar(36) | no | PK |
+| `user_id` | varchar(255) | no | FK/idx |
+| `stripe_customer_id` | varchar(64) | no |  |
+| `stripe_payment_method_id` | varchar(64) | no |  |
+| `brand` | varchar(20) | no |  |
+| `last4` | char(4) | no |  |
+| `exp_month` | tinyint | no |  |
+| `exp_year` | smallint | no |  |
+| `is_default` | tinyint(1) | no |  |
+| `status` | enum('active','inactive') | no |  |
+| `created_at` | datetime | yes |  |
+| `updated_at` | datetime | yes |  |
+
+### `PaymentProfile`
+
+| Column | Type | Null | Key |
+|--------|------|------|-----|
+| `user_id` | varchar(255) | no | PK |
+| `stripe_customer_id` | varchar(64) | no |  |
+| `created_at` | datetime | yes |  |
+| `updated_at` | datetime | yes |  |
+
+### `AuditLog`
+
+| Column | Type | Null | Key |
+|--------|------|------|-----|
+| `id` | bigint | no | PK |
+| `action` | varchar(128) | no |  |
+| `actor` | varchar(255) | no |  |
+| `actor_type` | varchar(16) | no | FK/idx |
+| `target` | varchar(255) | yes |  |
+| `status` | enum('success','failed','warning') | no |  |
+| `created_at` | datetime | yes | FK/idx |
+
+### `DashboardMetrics`
+
+| Column | Type | Null | Key |
+|--------|------|------|-----|
+| `id` | int | no | PK |
+| `ts` | varchar(8) | no |  |
+| `cpu` | decimal(6,2) | no |  |
+| `mem` | decimal(6,2) | no |  |
+| `mem_mb` | decimal(8,1) | no |  |
+| `mysql_conn` | int | no |  |
+| `redis_conn` | int | no |  |
+| `kong_total` | bigint | no |  |
+| `created_at` | datetime | yes | FK/idx |
+
+### `ApiSLA`
+
+| Column | Type | Null | Key |
+|--------|------|------|-----|
+| `method` | varchar(10) | no | PK |
+| `path` | varchar(255) | no | PK |
+| `sla_ms` | int | no |  |
+| `description` | varchar(255) | yes |  |
 
 
-## Category
-    {
-      "category_id": VARCHAR(3),
-      "category_name": VARCHAR(255),
-      "category_image": VARCHAR(36)
-    }
-## Stock
-    {
-      "product_id": VARCHAR(36),
-      "stocks": int,
-    }
-
-## Order
-    {
-      "order_id": VARCHAR(36),
-      "user_id": VARCHAR(255),
-      "currency": CHAR(3),
-      "subtotal_amount": DECIMAL(12,2),
-      "shipping_amount": DECIMAL(12,2),
-      "total_amount": DECIMAL(12,2),
-      "quantity": INT,
-      "status": ENUM('created','paid','picking','shipped','delivered','canceled','refunded'),
-      "transactions_json":JSON,  
-      "created_at":DATETIME,  
-      "updated_at":DATETIME,  
-    }
-
-## Transaction
-    {
-      "transaction_id": VARCHAR(36),
-      "product_id": VARCHAR(36),
-      "geo_id": VARCHAR(255),
-      "status":  ENUM('quoted','booked','picked_up','in_transit','delayed','delivered','canceled','failed'),
-      leg_type       ENUM('road','air','sea'),
-      "scheduled_start": DATETIME,
-      "created_at":DATETIME,  
-      "updated_at":DATETIME,  
-    }
-
-## PaymentProfile
-    {
-      "user_id": VARCHAR(255),
-      "stripe_customer_id": VARCHAR(64),
-      "created_at":DATETIME,  
-      "updated_at":DATETIME,  
-    }
-
-## PaymentMethod
-    {
-      "payment_method_id": VARCHAR(36),
-      "user_id": VARCHAR(255),
-      "stripe_customer_id":VARCHAR(64),
-      "stripe_payment_method_id":VARCHAR(64),
-      "brand":VARCHAR(20),
-      "last4": CHAR(4),
-      "exp_month": TINYINT,
-      "exp_year": TINYINT,
-      "is_default": TINYINT(1),
-      "status": ENUM('active','inactive'),
-      "created_at":DATETIME,  
-      "updated_at":DATETIME,  
-    }
-
-## Payment
-    {
-      "payment_id": VARCHAR(36),
-      "order_id_list": JSON,
-      "payment_method_id": VARCHAR(36),
-      "amount":DECIMAL(12,2),
-      "currency": CHAR(3),
-      "status":ENUM('authorized','captured','failed','canceled','refunded') ,
-      "idempotency_key":VARCHAR(64),
-      "created_at":DATETIME,  
-      "updated_at":DATETIME,  
-    }
-
-## Wishlist
-    {
-      "user_id": VARCHAR(36),
-      "product_ids": JSON NOT NULL,
-      "updated": DATETIME,
-    }
-
-## ShippingRate
-    {
-      "country_code": CHAR(2),
-      "shipping_type": ENUM('standard', 'express') NOT NULL,
-      "rate_per_10km": FLOAT,
-    }
-
-## DomesicAirCost
-    {
-      "origin": VARCHAR(10),
-      "destination": VARCHAR(10),
-      "cost_usd": DECIMAL(10,2),
-    }
-
-## AirCost
-    {
-      "origin": VARCHAR(10),
-      "origin": VARCHAR(10),
-      "cost_usd": DECIMAL(10,2),
-    }
-
-## SeaCost
-    {
-      "origin_country_code": VARCHAR(10),
-      "destination_country_code": VARCHAR(10),
-      "cost_usd": DECIMAL(10,2),
-    }
-## Geo
-    {
-      "geo_id": "VARCHAR(36)",
-      "user_id": "VARCHAR(36)",
-      "is_primary": "INT"
-      "country_code": "VARCHAR(2)",
-      "postal_code": "VARCHAR(36)",
-      "prefecture": "VARCHAR(50)",
-      "city": "VARCHAR(100)",
-      "town": "VARCHAR(100)",
-      "building_name": "VARCHAR(100)",
-      "room_number": "VARCHAR(20)",
-      "latitude": "DECIMAL(10,7)",
-      "longitude": "DECIMAL(10,7)"
-    }
 # Redis
 We make Redis persistent with AOF + PVC
 ## Ranking ( Key name: ranking )
