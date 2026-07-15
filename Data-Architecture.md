@@ -122,6 +122,9 @@ Deactivated products are removed from the index by `sync` so they stop appearing
 | `product_id` | varchar(36) | no | FK/idx |
 | `viewed_at` | datetime | yes |  |
 
+FYI: removed main_url and image_path as we can derive their path from product_id
+![image](https://github.com/user-attachments/assets/a82acf5b-6f0a-463b-8575-b551c4432cfc)
+
 ### `Geo`
 
 | Column | Type | Null | Key |
@@ -278,46 +281,52 @@ Deactivated products are removed from the index by `sync` so they stop appearing
 | `description` | varchar(255) | yes |  |
 
 
-# Redis
-We make Redis persistent with AOF + PVC
-## Ranking ( Key name: ranking )
-    {
-      "ranking_month": "YYYY-DD",
-      "category": int,
-      "ranking": [
-        {
-          "product_id": "string",
-          "score": int
-        },
-        {
-          "product_id": "string",
-          "score": int
-        },
-        ...
-      ]
-    }
+## Redis
 
-## Shopping cart ( Key name: cart:{user_id} )
-    {
-      "updated_at": "2024-05-01T12:00:00Z",
-      "cart": [
-        {
-          "product_id": "abc123",
-          "quantity": 2,
-          "added_at": "2024-04-15T09:00:00Z"
-        }
-      ]
-    }
+Persistent (AOF + a PVC). Redis backs exactly two features. **Note the actual key
+types** — the ranking is not a JSON document, and browsing history is not in Redis
+at all.
 
-## Browsing history ( Key name: history:{user_id} )
-    {
-      "updated_at": "2024-05-01T12:00:00Z",
-      "history": [
-        {
-          "abc123": { "last_viewed_at": "2025-06-24T22:50:00Z" }
-        }
-      ]
-    }
+### Ranking — Sorted Sets (ZSET), one per month × category
 
-FYI: removed main_url and image_path as we can derive their path from product_id
-![image](https://github.com/user-attachments/assets/a82acf5b-6f0a-463b-8575-b551c4432cfc)
+There is **no single `ranking` key holding a JSON blob**. Each month/category is
+its own sorted set:
+
+| Key | Contents |
+|-----|----------|
+| `ranking:{YYYY-MM}:{category_id}` | per-category board for the month |
+| `ranking:{YYYY-MM}:all` | cross-category board for the month |
+
+- **Type:** sorted set (ZSET). **Member** = `product_id`, **score** = cumulative purchase count.
+- `POST /api/ranking/update` (called on each purchase) runs `ZINCRBY` on both the
+  category set and the `:all` set by the quantity bought.
+- `GET /api/ranking` reads the top 10 with `ZREVRANGE … WITHSCORES` and hydrates
+  product metadata from MySQL.
+- The month is formatted `YYYY-MM` (Go `2006-01`).
+
+### Shopping cart — one JSON string per user, key `cart:{user_id}`
+
+Stored with `GET`/`SET` (TTL-bounded). Serialized `RedisCart`:
+
+```json
+{
+  "updated_at": "2026-05-01T12:00:00Z",
+  "cart": [
+    {
+      "product_id": "abc123",
+      "id": "abc123:road",
+      "quantity": 2,
+      "added_at": "2026-04-15T09:00:00Z",
+      "shipping_fee": 500,
+      "shipping_type": "road",
+      "shipping_days": 3
+    }
+  ]
+}
+```
+
+`id` is `"{product_id}:{shipping_type}"`, so the same product with a different
+shipping leg (`road` / `air` / `sea`) is a distinct cart line.
+
+
+
